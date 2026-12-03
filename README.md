@@ -3,7 +3,7 @@
 > 一个可以搬到**任意新旧项目**的 AI 研发团队工具包：一条命令初始化，一个 Skill 驱动分析，一个脚本验收结果。
 > 目标：拿到任何仓库，让 AI 一次读懂项目、能跑门禁、能按岗位干活——而不是每次重新喂上下文、或者凭空编造模块职责。
 
-本目录（`D:\Code\agent\ai-team`）是这个套件的**唯一分发源**。新项目、新电脑都从这里装一份出去。
+本仓库（`https://github.com/uicheung/AI-TEAM.git`）是这个套件的**唯一分发源**。新项目、新电脑都从这里安装一份出去。
 
 ---
 
@@ -19,7 +19,7 @@
 
 ---
 
-## 一、新电脑需要装什么
+## 一、新项目需要装什么
 
 ### 必装（硬依赖，1 分钟）
 
@@ -61,19 +61,68 @@
 
 完整的 AI 团队工作流可叠加三套外部工具：**ECC**（项目 `.codebuddy/`，规则常驻 + `/` 命令）、**SuperPowers**（定流程 + 调试/测试技能）、**MetaSwarm**（多智能体协作）。本套件只负责「知识库 + 门禁」，这三套负责「流程编排」，互不依赖。
 
+三套安装方法（互不依赖，按需选装）：
+
+**① ECC（Everything Claude Code）** — 项目级规则 + `/` 命令 + 子 Agent
+
+```bash
+# CodeBuddy：克隆后走统一安装脚本，装进当前项目的 .codebuddy/
+git clone https://github.com/dnaluxury21/everything-claude-code.git
+cd everything-claude-code
+node scripts/install-apply.js --target codebuddy --profile full      # 完整安装
+# node scripts/install-apply.js --target codebuddy --profile developer  # 精简
+# node scripts/install-apply.js --target codebuddy --profile full --dry-run  # 先预览
+```
+
+```text
+# Claude Code：两条插件命令
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc
+```
+
+**② SuperPowers** — 定流程（brainstorm → 计划 → TDD → 评审）+ 调试/测试技能
+
+```text
+# Claude Code
+/plugin marketplace add obra/superpowers-marketplace
+/plugin install superpowers@superpowers-marketplace
+```
+
+```text
+# Codex / OpenCode：让客户端自行抓取官方安装说明
+Fetch and follow https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.codex/INSTALL.md
+```
+
+**③ MetaSwarm** — 多智能体协作（GitHub issue → 合并 PR 全流程）
+
+```bash
+# Claude Code
+claude plugin marketplace add dsifry/metaswarm-marketplace
+claude plugin install metaswarm@metaswarm-marketplace
+# 装完在项目里运行
+/metaswarm:setup
+```
+
+```bash
+# 或一次性初始化（会引导选择平台）
+npx metaswarm init
+```
+
+> tip：三套均面向 Claude Code 原生插件体系；CodeBuddy 侧 SuperPowers 技能已随 `.codebuddy/skills/` 提供，MetaSwarm 亦有 `metaswarm-marketplace` 可加载，ECC 走上面的 `install-apply.js --target codebuddy` 脚本。
+
 ---
 
 ## 二、拷贝哪些内容进去
 
 ### 要拷的
 
-**整个 `ai-team/` 目录**（约 50 个文件，含 `bin/` 脚本、`skills/` 技能、`agents/` 岗位、`pipelines/` 流水线、`playbooks/` 手册、`templates/` 模板）。
+**整个仓库目录**（含 `bin/` 脚本、`skills/` 技能、`agents/` 岗位、`pipelines/` 流水线、`playbooks/` 手册、`templates/` 模板）。
 
 推荐用 `install.mjs` 一步到位（见下），它会自动拷贝 + 注册。手动等价物是：
 
 ```bash
-# Windows PowerShell / Linux
-cp -r D:\Code\agent\ai-team <新项目>\ai-team
+git clone https://github.com/uicheung/AI-TEAM.git
+cp -r AI-TEAM <新项目>/ai-team
 ```
 
 ### 千万不要拷（否则会污染新项目）
@@ -98,23 +147,26 @@ cp -r D:\Code\agent\ai-team <新项目>\ai-team
 ## 三、30 秒上手（装到一个新项目）
 
 ```bash
-# 1) 从本目录安装到目标项目（--register 换成你自己的客户端，或整个省略）
-node D:\Code\agent\ai-team\bin\install.mjs --target <新项目路径> --register codebuddy
+git clone https://github.com/uicheung/AI-TEAM.git
+cd AI-TEAM
 
-# 2) 进项目，初始化知识库骨架（scan 采集事实 + init 生成 docs/ai 槽位）
-cd <新项目>
+node bin/install.mjs --target <新项目路径> --register codebuddy
+
+cd <新项目路径>
 node ai-team/bin/bootstrap.mjs
-
-# 3) 把下面这句作为任务交给你的 AI（CodeBuddy 里直接说）：
-#    「按 ai-team/skills/repo-wiki/SKILL.md 执行阶段 1，
-#      读 .ai-team/facts.json，填完 docs/ai 所有 <!-- AI-FILL --> 槽，
-#      每条结论带 file:line 证据，直到 node ai-team/bin/verify.mjs 输出 VERIFY_OK」
-
-# 4) 验收 + 门禁
-node ai-team/bin/verify.mjs        # 必须 VERIFY_OK（29 项检查）
-node ai-team/bin/gates.mjs --list  # 先看会跑哪些门禁
-node ai-team/bin/gates.mjs         # 真跑 lint + typecheck + test + build
+node ai-team/bin/verify.mjs
+node ai-team/bin/gates.mjs
 ```
+
+然后把下面这句作为任务交给你的 AI（CodeBuddy 里直接说）：
+
+```text
+按 ai-team/skills/repo-wiki/SKILL.md 执行阶段 1，
+读 .ai-team/facts.json，填完 docs/ai 所有 <!-- AI-FILL --> 槽，
+每条结论带 file:line 证据，直到 node ai-team/bin/verify.mjs 输出 VERIFY_OK
+```
+
+> 注意：`verify.mjs` 是验收门禁。如果 `docs/ai` 中仍有 `<!-- AI-FILL -->`，先让 AI 完成阶段 1，再重新运行 `node ai-team/bin/verify.mjs`。
 
 ---
 
@@ -122,7 +174,7 @@ node ai-team/bin/gates.mjs         # 真跑 lint + typecheck + test + build
 
 | 命令 | 作用 | 退出码 |
 | --- | --- | --- |
-| `node ai-team/bin/install.mjs --target <path> --register <客户端>` | 装到另一个项目 | 0 |
+| `node bin/install.mjs --target <path> --register <客户端>` | 从 AI-TEAM 仓库安装到目标项目 | 0 |
 | `node ai-team/bin/bootstrap.mjs` | 一键：scan → init → 打印下一步 | 0 |
 | `node ai-team/bin/scan.mjs --root <path>` | 只采集事实到 `.ai-team/facts.json` | 0 |
 | `node ai-team/bin/init.mjs --force` | 重新生成 `docs/ai` 骨架（不覆盖已填内容） | 0 |
@@ -179,11 +231,15 @@ ai-team/
 ## 一句话总结
 
 ```bash
-node D:\Code\agent\ai-team\bin\install.mjs --target <新项目> --register codebuddy
-cd <新项目> && node ai-team/bin/bootstrap.mjs
-# 对话里：按 ai-team/skills/repo-wiki/SKILL.md 执行阶段 1
-node ai-team/bin/verify.mjs      # VERIFY_OK 才算完
-node ai-team/bin/gates.mjs       # 代码门禁
+git clone https://github.com/uicheung/AI-TEAM.git
+cd AI-TEAM
+
+node bin/install.mjs --target <新项目路径> --register codebuddy
+
+cd <新项目路径>
+node ai-team/bin/bootstrap.mjs
+node ai-team/bin/verify.mjs
+node ai-team/bin/gates.mjs
 ```
 
 > **代码即事实**：文档与代码冲突时以代码为准并立即修文档；**无证据不写结论**：每条结论必须有 `path:line`；**门禁不通过不交付**。
