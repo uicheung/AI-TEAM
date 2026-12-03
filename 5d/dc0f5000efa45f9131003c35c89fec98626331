@@ -1,0 +1,14 @@
+README.md
+  h_04d97e52e89e9b 6,22,64-112,119,124-125,150-151,153-155,157-159,161,163-166,169-170,177,234-242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5ddc0f5000efa45f9131003c35c89fec98626331",
+  "prompts": {},
+  "humans": {
+    "h_04d97e52e89e9b": {
+      "author": "uicheung <uicheung@noreply.gitcode.com>"
+    }
+  }
+}
