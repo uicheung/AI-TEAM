@@ -1,0 +1,84 @@
+README.md
+  h_04d97e52e89e9b 1-189
+agents/architect.agent.md
+  h_04d97e52e89e9b 1-62
+agents/code-reviewer.agent.md
+  h_04d97e52e89e9b 1-79
+agents/developer.agent.md
+  h_04d97e52e89e9b 1-61
+agents/product-analyst.agent.md
+  h_04d97e52e89e9b 1-55
+agents/test-engineer.agent.md
+  h_04d97e52e89e9b 1-64
+bin/bootstrap.mjs
+  h_04d97e52e89e9b 1-79
+bin/gates.mjs
+  h_04d97e52e89e9b 1-423
+bin/init.mjs
+  h_04d97e52e89e9b 1-600
+bin/install.mjs
+  h_04d97e52e89e9b 1-118
+bin/lib/walk.mjs
+  h_04d97e52e89e9b 1-164
+bin/scan.mjs
+  h_04d97e52e89e9b 1-662
+bin/verify.mjs
+  h_04d97e52e89e9b 1-420
+pipelines/A-feature.md
+  h_04d97e52e89e9b 1-73
+pipelines/B-bugfix.md
+  h_04d97e52e89e9b 1-91
+pipelines/C-refactor.md
+  h_04d97e52e89e9b 1-89
+playbooks/00-roadmap.md
+  h_04d97e52e89e9b 1-73
+playbooks/01-knowledge.md
+  h_04d97e52e89e9b 1-82
+playbooks/02-skills.md
+  h_04d97e52e89e9b 1-90
+playbooks/03-harness.md
+  h_04d97e52e89e9b 1-112
+playbooks/04-roles.md
+  h_04d97e52e89e9b 1-74
+playbooks/05-pipelines.md
+  h_04d97e52e89e9b 1-88
+playbooks/06-acceptance.md
+  h_04d97e52e89e9b 1-89
+playbooks/07-new-project.md
+  h_04d97e52e89e9b 1-249
+skills/architecture-review/SKILL.md
+  h_04d97e52e89e9b 1-88
+skills/backend-development/SKILL.md
+  h_04d97e52e89e9b 1-98
+skills/code-review/SKILL.md
+  h_04d97e52e89e9b 1-98
+skills/documentation/SKILL.md
+  h_04d97e52e89e9b 1-75
+skills/frontend-development/SKILL.md
+  h_04d97e52e89e9b 1-95
+skills/registry.md
+  h_04d97e52e89e9b 1-34
+skills/repo-wiki/SKILL.md
+  h_04d97e52e89e9b 1-163
+skills/requirement-analysis/SKILL.md
+  h_04d97e52e89e9b 1-85
+skills/testing/SKILL.md
+  h_04d97e52e89e9b 1-97
+templates/adr.md
+  h_04d97e52e89e9b 1-43
+templates/business-flow.md
+  h_04d97e52e89e9b 1-48
+templates/pr-knowledge-check.md
+  h_04d97e52e89e9b 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ae38b7995ae94514214a71bb6570c400e213744f",
+  "prompts": {},
+  "humans": {
+    "h_04d97e52e89e9b": {
+      "author": "uicheung <uicheung@noreply.gitcode.com>"
+    }
+  }
+}
